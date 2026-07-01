@@ -24,6 +24,9 @@ public class LoveAppVectorStoreConfig {
                 .build();
         // 加载文档
         List<Document> documents = loveAppDocumentLoader.loadMarkdowns();
+        if (documents.isEmpty()) {
+            throw new IllegalStateException("No markdown documents found under classpath:document/*.md");
+        }
         simpleVectorStore.add(documents);
         return simpleVectorStore;
     }
